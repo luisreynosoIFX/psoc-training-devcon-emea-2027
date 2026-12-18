@@ -11,7 +11,7 @@ Welcome to **Infineon PSOC™ DevCon EMEA 2027**.
 
 ## Tool Prerequisites
 
-1. Review the [combined class pre-work](https://luisreynosoifx.github.io/psoc-training-devcon-emea-2027/prework-html/PSOC_Devcon_EMEA27.html).
+1. Review the [combined class pre-work](https://luisreynosoifx.github.io/psoc-training-devcon-emea-2027/prework-html/PSOC_Devcon_EMEA27.html) ([PDF](./prerequisites/PSOC_Devcon_EMEA27%20v2.pdf)).
 2. Check pre-requisites for all tracks and sessions you are planning to attend.
 3. Follow instructions to install **ALL the recommended tools** before the event.
    - Zephyr: complete the [PSOC™ Edge Zephyr pre-work setup guide](./zephyr/PSOC_Edge_Zephyr_Prework.md) ([PDF](./zephyr/PSOC_Edge_Zephyr_Prework.pdf)).
