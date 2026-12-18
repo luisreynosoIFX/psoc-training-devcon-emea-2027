@@ -38,7 +38,7 @@ Use this table to check ModusToolbox requirements for the DevCon tracks which yo
 | --- | --- | :---: | :---: | :---: | :---: | :---: | :---: |
 | ModusToolbox Tools Package | 3.9 | ✓ | ✓ | ✓ | ✓ | | ✓ |
 | Eclipse IDE for ModusToolbox | 2026.3.0 | ✓ | | | ✓ | | |
-| ModusToolbox Programming Tools | 1.9.0 | ✓ | ✓ | ✓ | ✓ | | ✓ |
+| ModusToolbox Programming Tools | 1.9.0 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Arm GNU Toolchain (GCC) | 14.2.1 | ✓ | ✓ | ✓ | ✓ | | ✓ |
 | ModusToolbox Edge Protect Security Suite | 2.2.0 | | ✓ | | ✓ | | ✓ |
 | DEEPCRAFT Audio Enhancement Tech Pack | 1.3.0 | | ✓ | | ✓ | | |
@@ -98,11 +98,11 @@ Using the table at the front of this document, install or update **all** of the 
 
 | Tool | Version (or later) | PSOC™ Control | PSOC™ Edge | PSOC™ Multi-Sense | Gold training | Zephyr | ModusToolbox advanced |
 | --- | --- | :---: | :---: | :---: | :---: | :---: | :---: |
-| Microsoft Visual Studio Code | 1.139 | ✓ | ✓ | ✓ | ✓ | | ✓ |
+| Microsoft Visual Studio Code | 1.139 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Infineon ModusToolbox AI Assistant (VS Code extension) | - | ✓ | ✓ | | ✓ | | |
 | Tera Term, or other serial terminal | - | ✓ | ✓ | ✓ | ✓ | | ✓ |
 | Git for Windows | 2.55 | | | | | | ✓ |
-| Zephyr dependencies | - | | | | | ✓ | |
+| Workbench for Zephyr (VS Code extension) and Zephyr workspace | - | | | | | ✓ | |
 | J-Link Driver | v9.74 | ✓ | | | ✓ | | |
 | LLVM ARM Compiler | 19.1.5 | | ✓ | | ✓ | | |
 | Audacity | v3.7.5 | | ✓ | | | | |
@@ -151,8 +151,6 @@ The [**Infineon ModusToolbox™ AI Assistant**](https://marketplace.visualstudio
 A serial terminal will be used for some labs. [Tera Term](https://teratermproject.github.io/index-en.html) is just one recommendation. Visual Studio Code also has an extension for a [serial monitor](https://marketplace.visualstudio.com/items?itemName=ms-vscode.vscode-serial-monitor).
 
 #### Install Git for Windows
-
-> **Note:** Git for Windows will be installed as a [Zephyr dependency](#_Install_Zephyr_dependencies). It is not necessary to install it twice.
 
 1. Download and install Git for Windows from <https://git-scm.com/install/windows>
 
@@ -355,42 +353,11 @@ GitHub Copilot or another AI assistant is not required for DevCon sessions, but 
 
 ### Additional tools for Zephyr
 
-#### <span id="_Install_Zephyr_dependencies"></span>Install Zephyr dependencies
+#### <span id="_Install_Zephyr_dependencies"></span>Set up Workbench for Zephyr and the training workspace
 
-1. Download the [Zephyr prework bundle](https://github.com/luisreynosoIFX/psoc-training-devcon-emea-2027/raw/refs/heads/main/zephyr/zephyr-windows-training-prereqs.zip) and extract it.
+Follow the [PSOC™ Edge Zephyr Training: Pre-work Setup Guide](https://github.com/luisreynosoIFX/psoc-training-devcon-emea-2027/blob/main/zephyr/PSOC_Edge_Zephyr_Prework.md) ([PDF](https://github.com/luisreynosoIFX/psoc-training-devcon-emea-2027/raw/refs/heads/main/zephyr/PSOC_Edge_Zephyr_Prework.pdf)). It installs Workbench for Zephyr in a separate VS Code profile, downloads the training workspace, and builds the PSOC™ Edge lab application. Allow 1–2 hours, mostly for downloads.
 
-The exact destination folder doesn't matter — anywhere you can find again (e.g. Downloads or Desktop) is fine, as long as setup-zephyr-windows-deps.ps1 and gperf-dtc-windows-bundle.zip end up in the same folder after extracting.
-> **Note:** The ZIP file includes a README with these instructions and additional troubleshooting details.
-
-2. Open a regular (non-admin) PowerShell window and navigate into that folder (wherever you extracted or cloned it), e.g.
-
-   `cd zephyr-windows-training-prereqs-main`
-
-3. Run the following command:
-
-   `powershell -ExecutionPolicy Bypass -File .\setup-zephyr-windows-deps.ps1`
-
-The script downloads each tool's official vendor package, installs everything to your user profile, wires up your **User** PATH, and prints a pass/fail check for all 8 tools. Safe to re-run — it skips steps that are already done.
-
-4. Confirm the scripts worked. The last thing the script prints is a verification table, one line per tool:
-
-Code listing Output from Zephyr scripts
-
-```text
-==> Verifying installed tools
-[OK] cmake  cmake version 4.4.2
-[OK] ninja  1.13.2
-[OK] python Python 3.12.10
-[OK] git    git version 2.55.0.windows.5
-[OK] wget   GNU Wget 1.21.4 built on mingw32.
-[OK] 7z
-[OK] gperf  GNU gperf 3.3
-[OK] dtc    Version: DTC 1.7.2
-```
-
-**All 8 lines showing [OK] means you're done — no further action needed.**
-
-If any line instead shows [MISSING], close and reopen your terminal (PATH changes only take effect in a new window) and re-run the script once — it will skip everything already installed and only retry what's missing. If a tool still shows [MISSING] after that, see the Troubleshooting section in the README included in the ZIP file.
+> **Note:** Workbench for Zephyr installs its own build tools (CMake, Ninja, Python, and others). You don't need to install them separately or add them to PATH. The guide also requires ModusToolbox™ Programming Tools 1.9 or newer.
 
 ## Check your prerequisites
 

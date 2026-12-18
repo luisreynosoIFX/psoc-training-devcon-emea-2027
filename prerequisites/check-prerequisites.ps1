@@ -9,7 +9,7 @@ $ErrorActionPreference = 'SilentlyContinue'
 $requirements = @(
     [pscustomobject]@{ Name = 'ModusToolbox Tools Package'; Minimum = '3.9'; Tracks = @('PSOC Control','PSOC Edge','PSOC Multi-Sense','Gold','General MTB'); Pattern = '^ModusToolbox Tools Package' }
     [pscustomobject]@{ Name = 'Eclipse IDE for ModusToolbox'; Minimum = '2026.3.0'; Tracks = @('PSOC Control','Gold'); Pattern = '^Eclipse (IDE )?for ModusToolbox' }
-    [pscustomobject]@{ Name = 'ModusToolbox Programming Tools'; Minimum = '1.9.0'; Tracks = @('PSOC Control','PSOC Edge','PSOC Multi-Sense','Gold','General MTB'); Pattern = '^ModusToolbox Programming Tools' }
+    [pscustomobject]@{ Name = 'ModusToolbox Programming Tools'; Minimum = '1.9.0'; Tracks = @('PSOC Control','PSOC Edge','PSOC Multi-Sense','Gold','Zephyr','General MTB'); Pattern = '^ModusToolbox Programming Tools' }
     [pscustomobject]@{ Name = 'Arm GNU Toolchain (GCC)'; Minimum = '14.2.1'; Tracks = @('PSOC Control','PSOC Edge','PSOC Multi-Sense','Gold','General MTB'); Pattern = '^Arm GNU Toolchain' }
     [pscustomobject]@{ Name = 'ModusToolbox Edge Protect Security Suite'; Minimum = '2.2.0'; Tracks = @('PSOC Edge','Gold','General MTB'); Pattern = '^ModusToolbox Edge Protect Security Suite' }
     [pscustomobject]@{ Name = 'Edge Protect Tools (command line)'; Minimum = '2.2.0'; Tracks = @('PSOC Edge','Gold','General MTB'); EdgeProtectCommand = $true }
@@ -22,21 +22,13 @@ $requirements = @(
     [pscustomobject]@{ Name = 'ModusToolbox Machine Learning Pack'; Minimum = '3.3.0'; Tracks = @('PSOC Edge','Gold'); Pattern = '^ModusToolbox Machine Learning Pack' }
     [pscustomobject]@{ Name = 'DEEPCRAFT Studio'; Minimum = '5.14.5788'; Tracks = @('PSOC Edge','Gold'); Pattern = '^(DEEPCRAFT|Imagimob) Studio' }
     [pscustomobject]@{ Name = 'DEEPCRAFT ModelConverter'; Minimum = '5.11.5765'; Tracks = @('PSOC Edge','Gold'); Pattern = '^DEEPCRAFT Model ?Converter' }
-    [pscustomobject]@{ Name = 'Microsoft Visual Studio Code'; Minimum = '1.139'; Tracks = @('PSOC Control','PSOC Edge','PSOC Multi-Sense','Gold','General MTB'); Pattern = '^Microsoft Visual Studio Code'; Commands = @('code') }
+    [pscustomobject]@{ Name = 'Microsoft Visual Studio Code'; Minimum = '1.139'; Tracks = @('PSOC Control','PSOC Edge','PSOC Multi-Sense','Gold','Zephyr','General MTB'); Pattern = '^Microsoft Visual Studio Code'; Commands = @('code') }
     [pscustomobject]@{ Name = 'ModusToolbox for VS Code extension'; Minimum = '-'; Tracks = @('PSOC Control','PSOC Edge','PSOC Multi-Sense','Gold','General MTB'); Extension = 'infineonag.modustoolbox-for-vscode'; NotFound = 'ModusToolbox for VS Code extension not found in VS Code' }
     [pscustomobject]@{ Name = 'Infineon ModusToolbox AI Assistant extension'; Minimum = '-'; Tracks = @('PSOC Control','PSOC Edge','Gold'); Extension = 'infineonag.modustoolbox-ai'; NotFound = 'Infineon ModusToolbox AI Assistant extension not found in VS Code' }
     [pscustomobject]@{ Name = 'Tera Term, or other serial terminal'; Minimum = '-'; Tracks = @('PSOC Control','PSOC Edge','PSOC Multi-Sense','Gold','General MTB'); Pattern = '^(Tera Term|PuTTY|CoolTerm|MobaXterm)' }
     [pscustomobject]@{ Name = 'Git for Windows'; Minimum = '2.55'; Tracks = @('General MTB'); Pattern = '^Git( version [\d.]+)?$'; Commands = @('git') }
-    # Zephyr tools from zephyr-windows-training-prereqs; minimums from the Zephyr Getting Started Guide (others: presence only).
-    [pscustomobject]@{ Name = 'Zephyr: CMake'; Minimum = '3.28.0'; Tracks = @('Zephyr'); Commands = @('cmake') }
-    [pscustomobject]@{ Name = 'Zephyr: Ninja'; Minimum = '-'; Tracks = @('Zephyr'); Commands = @('ninja') }
-    [pscustomobject]@{ Name = 'Zephyr: Python'; Minimum = '3.12'; Tracks = @('Zephyr'); Commands = @('python'); WarnAbove = '3.12'; Warning = 'Zephyr recommends Python 3.12; newer versions may fail on Windows' }
-    [pscustomobject]@{ Name = 'Zephyr: Git'; Minimum = '-'; Tracks = @('Zephyr'); Commands = @('git') }
-    [pscustomobject]@{ Name = 'Zephyr: wget'; Minimum = '-'; Tracks = @('Zephyr'); Commands = @('wget') }
-    [pscustomobject]@{ Name = 'Zephyr: 7-Zip (7z)'; Minimum = '-'; Tracks = @('Zephyr'); Commands = @('7z'); VersionArgs = '' }
-    [pscustomobject]@{ Name = 'Zephyr: gperf'; Minimum = '-'; Tracks = @('Zephyr'); Commands = @('gperf') }
-    [pscustomobject]@{ Name = 'Zephyr: Device Tree Compiler (dtc)'; Minimum = '1.4.6'; Tracks = @('Zephyr'); Commands = @('dtc') }
-    [pscustomobject]@{ Name = 'Zephyr: west'; Minimum = '-'; Tracks = @('Zephyr'); Commands = @('west'); Optional = $true; NotFound = 'Not found in PATH; west is installed into a Python virtual environment during the lab' }
+    # Zephyr: Workbench for Zephyr installs its own host tools (CMake, Ninja, Python, dtc, ...) outside PATH; see zephyr/PSOC_Edge_Zephyr_Prework.md.
+    [pscustomobject]@{ Name = 'Workbench for Zephyr extension (Ac6)'; Minimum = '-'; Tracks = @('Zephyr'); Extension = 'ac6.zephyr-workbench'; NotFound = 'Workbench for Zephyr extension not found in VS Code; follow the Zephyr pre-work guide' }
     [pscustomobject]@{ Name = 'MATLAB Simulink R2025b (Infineon FAE/SAE only)'; Minimum = 'R2025b'; Tracks = @('PSOC Control'); Pattern = '^MATLAB R(2025b|202[6-9][ab]|20[3-9]\d[ab])'; Optional = $true; NotFound = 'MATLAB R2025b or later not found. Recommended for Infineon FAE/SAE only; request it from the IT Shop.' }
     [pscustomobject]@{ Name = 'J-Link Driver'; Minimum = '9.74'; Tracks = @('PSOC Control','Gold'); Pattern = '^J-Link' }
     [pscustomobject]@{ Name = 'LLVM ARM Compiler'; Minimum = '19.1.5'; Tracks = @('PSOC Edge','Gold'); Pattern = 'LLVM|Arm Toolchain for Embedded'; Commands = @('clang'); Paths = @("$env:USERPROFILE\*llvm*\bin\clang.exe", "$env:USERPROFILE\*llvm*\*\bin\clang.exe", "$env:USERPROFILE\Infineon\Tools\*llvm*\bin\clang.exe", "$env:USERPROFILE\Infineon\Tools\*llvm*\*\bin\clang.exe", "C:\Infineon\Tools\*llvm*\bin\clang.exe", "C:\Infineon\Tools\*llvm*\*\bin\clang.exe") }
